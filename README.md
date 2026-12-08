@@ -1,89 +1,62 @@
-# BloomCare - Smart Postpartum Fitness Tracker
+<div align="center">
 
-**Resume project name:** Smart Postpartum Fitness Tracker  
-**Project name:** BloomCare - Smart Postpartum Fitness Tracker
+# 🌸 BloomCare
+### Small steps. Gentle progress. A little care every day.
 
-BloomCare - Smart Postpartum Fitness Tracker is a Java Android wellness application focused on postpartum fitness and recovery support. It combines user-specific wellness tracking, Firebase-backed persistence, progress history, and personalized AI wellness guidance.
+**A smart postpartum wellness tracker built with Java, Android, Firebase & Gemini.**
 
-The app lets an authenticated user track hydration, weight, gentle workouts, sleep, energy, mood, pain/discomfort, and an app-level recovery score. Firebase Authentication keeps accounts separate, Firebase Realtime Database stores current values and timestamped history, and Firebase AI Logic generates personalized wellness insights from the user's saved data.
+![Java](https://img.shields.io/badge/Java-11-D66B91?style=flat-square) ![Android](https://img.shields.io/badge/Android-Native-F2B8CF?style=flat-square) ![Firebase](https://img.shields.io/badge/Firebase-Realtime%20Database-F4C76B?style=flat-square) ![Gemini](https://img.shields.io/badge/Gemini-AI%20Logic-B9A6E5?style=flat-square)
 
-> BloomCare is a wellness-support portfolio project, not a medical device. Its recovery score is an app-defined wellness indicator and is not clinically validated. AI output is constrained to general wellness guidance and is instructed not to diagnose conditions or prescribe medication.
+[Explore the app](#application-showcase) · [Run locally](#local-setup) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TEST_PLAN.md) · [Benchmark](docs/BENCHMARK.md)
 
-[View application showcase](#application-showcase) · [Run locally](#local-setup) · [Architecture](docs/ARCHITECTURE.md) · [Benchmark](docs/BENCHMARK.md)
+</div>
+
+## 🌷 Why BloomCare?
+
+Postpartum wellness can involve many small daily check-ins. BloomCare brings hydration, gentle activity, weight, recovery and personalized wellness guidance into one native Android experience.
+
+> A portfolio wellness project, not a medical device. The recovery score is an app-defined indicator, not a clinically validated measure.
 
 ## Application Showcase
 
-BloomCare provides a unified wellness tracking experience through a native Android application built using Java, XML, Firebase and Material Components.
+<p align="center">
+<img src="screenshots/01-login.png" width="155" alt="Login">
+<img src="screenshots/02-workout-planner.png" width="155" alt="Workout planner">
+<img src="screenshots/03-weight-history-fixed.png" width="155" alt="Weight history">
+<img src="screenshots/04-recovery-tracker.png" width="155" alt="Recovery tracker">
+<img src="screenshots/05-progress-and-history.png" width="155" alt="Progress and history">
+</p>
 
-The following screenshots were captured from the running Android application.
+*Actual Android application screenshots. The weight-history screenshot shows the newer local implementation; its matching source still needs synchronization.*
 
-### 01. Authentication and Login
+## ✨ A day with BloomCare
 
-<img src="screenshots/01-login.png" width="300" alt="BloomCare login screen">
+| Step | Experience | Engineering behind it |
+| --- | --- | --- |
+| 01 · [Say hello](screenshots/01-login.png) | Create an account or sign in | Firebase Authentication and UID-scoped data |
+| 02 · Make a daily check-in | Record hydration, sleep, energy and mood | Android input handling and cloud persistence |
+| 03 · [Move gently](screenshots/02-workout-planner.png) | Select and complete a workout | Java event handling and Firebase updates |
+| 04 · [Track progress](screenshots/03-weight-history-fixed.png) | Log weight and view recent changes | Numeric validation and timestamped history in the newer local build |
+| 05 · [Check in with yourself](screenshots/04-recovery-tracker.png) | Calculate an app-defined wellness score | Reusable Java calculator |
+| 06 · [Look back](screenshots/05-progress-and-history.png) | Review saved wellness records | Firebase data retrieval and historical views |
+| 07 · Explore AI insights | Request personalized general wellness guidance | Firebase AI Logic / Gemini; live response verification pending |
 
-The authentication interface provides email and password-based login and account registration using Firebase Authentication.
+## 🔎 Under the hood
 
-**Technical implementation:**
-- Firebase Authentication
-- User-specific account management
-- Native Android Material Components
-
-### 02. Workout Planner
-
-<img src="screenshots/02-workout-planner.png" width="300" alt="BloomCare workout planner">
-
-The workout planner allows users to select gentle activities, view activity duration and intensity, and mark workouts as completed.
-
-**Technical implementation:**
-- Java event handling
-- Interactive activity selection
-- Firebase-backed workout persistence
-
-### 03. Weight and Progress Tracking
-
-<img src="screenshots/03-weight-history-fixed.png" width="300" alt="BloomCare weight tracking and history">
-
-The weight tracker displays current weight, previous weight, calculated changes and timestamped historical entries.
-
-**Technical implementation:**
-- Numeric input validation
-- Automatic weight difference calculation
-- Firebase multi-location updates
-- Timestamped historical records
-- Real-time UI synchronization
-
-### 04. Recovery Tracker
-
-<img src="screenshots/04-recovery-tracker.png" width="300" alt="BloomCare recovery tracker">
-
-The recovery tracker accepts sleep duration, energy level, mood and discomfort inputs to calculate an application-defined wellness score.
-
-**Technical implementation:**
-- Modular Java recovery calculation
-- Input handling and validation
-- Dynamic wellness score updates
-- Firebase persistence
-
-The recovery score is a wellness indicator and is not clinically validated.
-
-### 05. Progress and History
-
-<img src="screenshots/05-progress-and-history.png" width="300" alt="BloomCare progress and history">
-
-The progress screen consolidates wellness information and displays previously recorded entries with timestamps.
-
-**Technical implementation:**
-- Firebase data retrieval
-- Historical record organization
-- User-specific data access
-- Chronological wellness tracking
-
+| Evidence | Explore |
+| --- | --- |
+| Android implementation | [Java source](app/src/main/java/com/samiksha/bloomcare) |
+| Interface | [XML layouts](app/src/main/res/layout) |
+| Technical decisions | [Architecture and trade-offs](docs/ARCHITECTURE.md) |
+| Access control | [Database rules](database.rules.json) |
+| Unit test source | [Recovery calculator tests](app/src/test/java/com/samiksha/bloomcare/RecoveryScoreCalculatorTest.java) |
+| Performance | [120-record historical benchmark](docs/BENCHMARK.md) |
 
 ## Try BloomCare
 
-BloomCare is a native Android application, not a browser-based website. To run it now, clone this repository and follow the [local setup instructions](#local-setup) in Android Studio. An installable APK and recorded demo are planned; no public APK or live browser demo has been verified yet.
+Clone the repository and configure your own Firebase project following [Local Setup](#local-setup). Run on an Android emulator or device. A browser demo, video and downloadable APK are planned but not yet published.
 
-## Resume-Aligned Highlights
+## Engineering Highlights
 
 - Developed a **Java Android application with 6+ wellness features**, including workout planning, hydration tracking, weight tracking, recovery monitoring, progress/history, profile management, and AI wellness insights.
 - Integrated **Firebase Authentication and Firebase Realtime Database** for user-specific storage, real-time synchronization, and timestamped wellness history.
@@ -315,6 +288,7 @@ BloomCare is a portfolio/learning project focused on Android engineering, Fireba
 | Fresh automated test results | Pending verification |
 | Video demonstration | Pending |
 | Downloadable APK | Pending |
+| Latest local weight-history source | Synchronization pending |
 
 ### Technical Documentation
 
