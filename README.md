@@ -17,6 +17,10 @@ Postpartum wellness can involve many small daily check-ins. BloomCare brings hyd
 
 > A portfolio wellness project, not a medical device. The recovery score is an app-defined indicator, not a clinically validated measure.
 
+## 🎬 See BloomCare in Action
+
+[Watch the recorded application walkthrough](https://github.com/user-attachments/assets/561dee99-06bc-4a3e-88bc-0074d2c19371)
+
 ## Application Showcase
 
 <p align="center">
@@ -27,7 +31,7 @@ Postpartum wellness can involve many small daily check-ins. BloomCare brings hyd
 <img src="screenshots/05-progress-and-history.png" width="155" alt="Progress and history">
 </p>
 
-*Actual Android application screenshots. The weight-history screenshot shows the newer local implementation; its matching source still needs synchronization.*
+*Actual Android application screenshots. The updated weight-history implementation is available in the repository.*
 
 ## ✨ A day with BloomCare
 
@@ -54,7 +58,7 @@ Postpartum wellness can involve many small daily check-ins. BloomCare brings hyd
 
 ## Try BloomCare
 
-Clone the repository and configure your own Firebase project following [Local Setup](#local-setup). Run on an Android emulator or device. A browser demo, video and downloadable APK are planned but not yet published.
+Clone the repository and configure your own Firebase project following [Local Setup](#local-setup). Run on an Android emulator or device. A recorded walkthrough is linked above. A browser demo and downloadable APK are not yet published.
 
 ## Engineering Highlights
 
@@ -285,10 +289,10 @@ BloomCare is a portfolio/learning project focused on Android engineering, Fireba
 | Security rules | Available |
 | Unit test source | Available |
 | Historical benchmark | Documented |
-| Fresh automated test results | Pending verification |
-| Video demonstration | Pending |
+| Local debug build and unit test task | Successful (developer-reported) |
+| Video demonstration | Recorded; attachment playback not independently verified |
 | Downloadable APK | Pending |
-| Latest local weight-history source | Synchronization pending |
+| Latest weight-history source | Synchronized |
 
 ### Technical Documentation
 
