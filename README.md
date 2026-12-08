@@ -223,3 +223,99 @@ app/src/release/java/com/samiksha/bloomcare/
 ## Current Scope
 
 BloomCare is a portfolio/learning project focused on Android engineering, Firebase integration, data modeling, authentication, and responsible AI integration. It does not replace professional medical care and does not provide clinical recommendations.
+
+---
+
+## Application Showcase
+
+BloomCare provides a unified wellness tracking experience through a native Android application built using Java, XML, Firebase and Material Components.
+
+The following screenshots were captured from the running Android application.
+
+### 01. Authentication and Login
+
+<img src="screenshots/01-login.png" width="300" alt="BloomCare login screen">
+
+The authentication interface provides email and password-based login and account registration using Firebase Authentication.
+
+**Technical implementation:**
+- Firebase Authentication
+- User-specific account management
+- Native Android Material Components
+
+### 02. Workout Planner
+
+<img src="screenshots/02-workout-planner.png" width="300" alt="BloomCare workout planner">
+
+The workout planner allows users to select gentle activities, view activity duration and intensity, and mark workouts as completed.
+
+**Technical implementation:**
+- Java event handling
+- Interactive activity selection
+- Firebase-backed workout persistence
+
+### 03. Weight and Progress Tracking
+
+<img src="screenshots/03-weight-history-fixed.png" width="300" alt="BloomCare weight tracking and history">
+
+The weight tracker displays current weight, previous weight, calculated changes and timestamped historical entries.
+
+**Technical implementation:**
+- Numeric input validation
+- Automatic weight difference calculation
+- Firebase multi-location updates
+- Timestamped historical records
+- Real-time UI synchronization
+
+### 04. Recovery Tracker
+
+<img src="screenshots/04-recovery-tracker.png" width="300" alt="BloomCare recovery tracker">
+
+The recovery tracker accepts sleep duration, energy level, mood and discomfort inputs to calculate an application-defined wellness score.
+
+**Technical implementation:**
+- Modular Java recovery calculation
+- Input handling and validation
+- Dynamic wellness score updates
+- Firebase persistence
+
+The recovery score is a wellness indicator and is not clinically validated.
+
+### 05. Progress and History
+
+<img src="screenshots/05-progress-and-history.png" width="300" alt="BloomCare progress and history">
+
+The progress screen consolidates wellness information and displays previously recorded entries with timestamps.
+
+**Technical implementation:**
+- Firebase data retrieval
+- Historical record organization
+- User-specific data access
+- Chronological wellness tracking
+
+---
+
+## Engineering Evidence
+
+| Evidence | Status |
+|---|---|
+| Android source code | Available |
+| Application screenshots | Available |
+| Technical architecture | Documented |
+| Firebase database schema | Documented |
+| Security rules | Available |
+| Unit test source | Available |
+| Historical benchmark | Documented |
+| Fresh automated test results | Pending verification |
+| Video demonstration | Pending |
+| Downloadable APK | Pending |
+
+### Technical Documentation
+
+- [System Architecture](docs/ARCHITECTURE.md)
+- [Testing and Verification Plan](docs/TEST_PLAN.md)
+- [Performance Benchmark](docs/BENCHMARK.md)
+- [Firebase Security Rules](database.rules.json)
+
+BloomCare is a wellness-support engineering project, not a medical diagnostic application.
+
