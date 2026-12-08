@@ -2,6 +2,8 @@ package com.samiksha.bloomcare;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.SystemClock;
+import android.util.Log;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -141,7 +143,12 @@ public class MainActivity extends AppCompatActivity {
 
         loadRecovery();
 
-        loadAiInsight();
+
+        // -----------------------------------------------------
+        // TEMPORARY BENCHMARK
+        // Run once, then remove/comment this line later.
+        // -----------------------------------------------------
+
 
     }
 
@@ -259,7 +266,7 @@ public class MainActivity extends AppCompatActivity {
 
         FirebaseDatabase database =
                 FirebaseDatabase.getInstance(
-                        getString(R.string.firebase_database_url)
+                        "https://bloomcare-e5438-default-rtdb.asia-southeast1.firebasedatabase.app"
                 );
 
 
@@ -349,43 +356,14 @@ public class MainActivity extends AppCompatActivity {
 
         btnAddWater.setOnClickListener(v -> {
 
-            int newValue = waterGlasses + 1;
+            int newValue =
+                    waterGlasses + 1;
 
-            String historyId =
-                    userRef
-                            .child("history")
-                            .child("hydration")
-                            .push()
-                            .getKey();
 
-            if (historyId == null) {
-                return;
-            }
+            hydrationRef
+                    .child("currentGlasses")
+                    .setValue(newValue)
 
-            Map<String, Object> updates =
-                    new HashMap<>();
-
-            updates.put(
-                    "hydration/currentGlasses",
-                    newValue
-            );
-
-            updates.put(
-                    "history/hydration/"
-                            + historyId
-                            + "/currentGlasses",
-                    newValue
-            );
-
-            updates.put(
-                    "history/hydration/"
-                            + historyId
-                            + "/timestamp",
-                    ServerValue.TIMESTAMP
-            );
-
-            userRef
-                    .updateChildren(updates)
                     .addOnSuccessListener(unused -> {
 
                         if (newValue == waterGoal) {
@@ -405,14 +383,15 @@ public class MainActivity extends AppCompatActivity {
                             ).show();
                         }
                     })
-                    .addOnFailureListener(e ->
 
-                            Toast.makeText(
-                                    MainActivity.this,
-                                    "Could not update hydration.",
-                                    Toast.LENGTH_SHORT
-                            ).show()
-                    );
+                    .addOnFailureListener(e -> {
+
+                        Toast.makeText(
+                                MainActivity.this,
+                                "Could not update hydration.",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    });
         });
     }
 
@@ -769,46 +748,6 @@ public class MainActivity extends AppCompatActivity {
 
 
     // ---------------------------------------------------------
-    // LOAD LATEST AI INSIGHT
-    // ---------------------------------------------------------
-
-    private void loadAiInsight() {
-
-        userRef
-                .child("ai")
-                .child("latestInsight")
-                .addListenerForSingleValueEvent(
-                        new ValueEventListener() {
-
-                            @Override
-                            public void onDataChange(
-                                    DataSnapshot snapshot
-                            ) {
-
-                                String savedInsight =
-                                        snapshot.getValue(String.class);
-
-                                if (savedInsight != null
-                                        && !savedInsight.trim().isEmpty()) {
-
-                                    tvAiInsight.setText(
-                                            savedInsight.trim()
-                                    );
-                                }
-                            }
-
-                            @Override
-                            public void onCancelled(
-                                    DatabaseError error
-                            ) {
-                                // Keep the default UI text if no saved insight can be loaded.
-                            }
-                        }
-                );
-    }
-
-
-    // ---------------------------------------------------------
     // AI BUTTON
     // ---------------------------------------------------------
 
@@ -882,13 +821,13 @@ public class MainActivity extends AppCompatActivity {
                                         .getValue(Double.class);
 
 
-                        // --------------------------------------
+                        // -------------------------------------
                         // HYDRATION
-                        // --------------------------------------
+                        // -------------------------------------
 
                         Long hydration =
                                 snapshot
-                                      .child("hydration")
+                                        .child("hydration")
                                         .child("currentGlasses")
                                         .getValue(Long.class);
 
@@ -1276,6 +1215,198 @@ public class MainActivity extends AppCompatActivity {
 
 
     // ---------------------------------------------------------
+    // SYNTHETIC BENCHMARK
+    // ---------------------------------------------------------
+
+    private void runSyntheticBenchmark() {
+
+        if (userRef == null) {
+            return;
+        }
+
+
+        final int totalRecords = 120;
+
+
+        Map<String, Object> updates =
+                new HashMap<>();
+
+
+        long baseTime =
+                System.currentTimeMillis();
+
+
+        for (int i = 1;
+             i <= totalRecords;
+             i++) {
+
+
+            String recordId =
+                    String.format(
+                            Locale.US,
+                            "record_%03d",
+                            i
+                    );
+
+
+            String basePath =
+                    "benchmark/syntheticRecords/"
+                            + recordId;
+
+
+            // -----------------------------------------
+            // SYNTHETIC DATA ONLY
+            // -----------------------------------------
+
+            updates.put(
+                    basePath + "/hydrationGlasses",
+                    4 + (i % 5)
+            );
+
+
+            updates.put(
+                    basePath + "/sleepHours",
+                    5.0 + ((i % 7) * 0.5)
+            );
+
+
+            updates.put(
+                    basePath + "/energyLevel",
+                    4 + (i % 7)
+            );
+
+
+            updates.put(
+                    basePath + "/weight",
+                    55.0 + ((i % 10) * 0.4)
+            );
+
+
+            updates.put(
+                    basePath + "/recoveryScore",
+                    55 + (i % 41)
+            );
+
+
+            updates.put(
+                    basePath + "/timestamp",
+                    baseTime - (i * 3600000L)
+            );
+        }
+
+
+        long writeStart =
+                SystemClock.elapsedRealtime();
+
+
+        userRef
+                .updateChildren(updates)
+
+                .addOnSuccessListener(unused -> {
+
+
+                    long writeTime =
+                            SystemClock.elapsedRealtime()
+                                    - writeStart;
+
+
+                    Log.d(
+                            "BloomCareBenchmark",
+                            "WRITE: "
+                                    + totalRecords
+                                    + " synthetic records = "
+                                    + writeTime
+                                    + " ms"
+                    );
+
+
+                    benchmarkSyntheticRead();
+                })
+
+                .addOnFailureListener(e -> {
+
+
+                    Log.e(
+                            "BloomCareBenchmark",
+                            "Synthetic record write failed",
+                            e
+                    );
+
+
+                    Toast.makeText(
+                            MainActivity.this,
+                            "Benchmark write failed.",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                });
+    }
+
+
+    // ---------------------------------------------------------
+    // BENCHMARK READ
+    // ---------------------------------------------------------
+
+    private void benchmarkSyntheticRead() {
+
+        long readStart =
+                SystemClock.elapsedRealtime();
+
+
+        userRef
+                .child("benchmark")
+                .child("syntheticRecords")
+                .get()
+
+                .addOnSuccessListener(snapshot -> {
+
+
+                    long readTime =
+                            SystemClock.elapsedRealtime()
+                                    - readStart;
+
+
+                    long recordCount =
+                            snapshot.getChildrenCount();
+
+
+                    Log.d(
+                            "BloomCareBenchmark",
+                            "READ: "
+                                    + recordCount
+                                    + " records = "
+                                    + readTime
+                                    + " ms"
+                    );
+
+
+                    Toast.makeText(
+                            MainActivity.this,
+                            recordCount
+                                    + " test records benchmarked",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                })
+
+                .addOnFailureListener(e -> {
+
+
+                    Log.e(
+                            "BloomCareBenchmark",
+                            "Benchmark read failed",
+                            e
+                    );
+
+
+                    Toast.makeText(
+                            MainActivity.this,
+                            "Benchmark read failed.",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                });
+    }
+
+
+    // ---------------------------------------------------------
     // RECOVERY STATUS
     // ---------------------------------------------------------
 
@@ -1283,7 +1414,18 @@ public class MainActivity extends AppCompatActivity {
             int score
     ) {
 
-        return RecoveryScoreCalculator.status(score);
+        if (score >= 80) {
+
+            return "Good Recovery";
+
+        } else if (score >= 60) {
+
+            return "Moderate Recovery";
+
+        } else {
+
+            return "Prioritize Rest";
+        }
     }
 
 

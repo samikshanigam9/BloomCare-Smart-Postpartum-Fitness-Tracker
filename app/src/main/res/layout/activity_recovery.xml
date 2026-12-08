@@ -1,62 +1,263 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/blush_50">
+    android:background="@drawable/bg_screen"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingStart="20dp"
+        android:paddingTop="48dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="40dp">
 
-        <TextView android:id="@+id/btnBack" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="‹ Back" android:textColor="@color/rose_dark" android:textSize="16sp"/>
+        <!-- BACK BUTTON -->
 
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginTop="22dp" android:text="Recovery Tracker"
-            android:textColor="@color/text_primary" android:textSize="28sp" android:textStyle="bold"/>
+        <TextView
+            android:id="@+id/btnBack"
+            android:layout_width="100dp"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:text="‹  Back"
+            android:textColor="@color/rose_dark"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
 
-        <TextView android:id="@+id/tvRecoveryScore" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal" android:layout_marginTop="24dp"
-            android:text="--" android:textColor="@color/rose_dark" android:textSize="42sp" android:textStyle="bold"/>
 
-        <TextView android:id="@+id/tvRecoveryStatus" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal" android:text="Complete a check-in" android:textColor="@color/text_secondary"/>
+        <!-- TITLE -->
 
-        <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp"
-            android:hint="Sleep hours">
-            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etSleep"
-                android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Recovery Tracker"
+            android:textColor="@color/text_primary"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Check in with how your body feels today."
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+
+        <!-- RECOVERY SCORE CARD -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            app:cardBackgroundColor="@color/rose_primary"
+            app:cardCornerRadius="26dp"
+            app:cardElevation="3dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TODAY'S RECOVERY"
+                    android:textColor="#FDEAF0"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvRecoveryScore"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="80"
+                    android:textColor="@color/white"
+                    android:textSize="42sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvRecoveryStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Good Recovery"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+
+        <!-- SLEEP -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="Sleep"
+            android:textColor="@color/text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etSleep"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Hours slept"
+                android:inputType="numberDecimal" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginTop="20dp" android:text="Energy level" android:textColor="@color/text_primary" android:textStyle="bold"/>
-        <TextView android:id="@+id/tvEnergyValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="7 / 10" android:textColor="@color/rose_dark"/>
-        <SeekBar android:id="@+id/seekEnergy" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:max="10" android:progress="7"/>
 
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginTop="18dp" android:text="Mood" android:textColor="@color/text_primary" android:textStyle="bold"/>
-        <RadioGroup android:id="@+id/groupMood" android:layout_width="match_parent" android:layout_height="wrap_content">
-            <RadioButton android:id="@+id/radioMoodGood" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Good"/>
-            <RadioButton android:id="@+id/radioMoodOkay" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Okay" android:checked="true"/>
-            <RadioButton android:id="@+id/radioMoodLow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Low"/>
+        <!-- ENERGY -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="Energy Level"
+            android:textColor="@color/text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <SeekBar
+            android:id="@+id/seekEnergy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:max="10"
+            android:progress="7" />
+
+        <TextView
+            android:id="@+id/tvEnergyValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="7 / 10"
+            android:textColor="@color/rose_dark"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+
+        <!-- MOOD -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Mood"
+            android:textColor="@color/text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/groupMood"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/radioMoodGood"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:checked="true"
+                android:text="Good"
+                android:textColor="@color/text_primary" />
+
+            <RadioButton
+                android:id="@+id/radioMoodOkay"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Okay"
+                android:textColor="@color/text_primary" />
+
+            <RadioButton
+                android:id="@+id/radioMoodLow"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Low"
+                android:textColor="@color/text_primary" />
+
         </RadioGroup>
 
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginTop="18dp" android:text="Pain / discomfort" android:textColor="@color/text_primary" android:textStyle="bold"/>
-        <RadioGroup android:id="@+id/groupPain" android:layout_width="match_parent" android:layout_height="wrap_content">
-            <RadioButton android:id="@+id/radioPainNone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="None"/>
-            <RadioButton android:id="@+id/radioPainMild" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Mild" android:checked="true"/>
-            <RadioButton android:id="@+id/radioPainModerate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Moderate"/>
+
+        <!-- DISCOMFORT -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Discomfort / Pain"
+            android:textColor="@color/text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/groupPain"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/radioPainNone"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:checked="true"
+                android:text="None"
+                android:textColor="@color/text_primary" />
+
+            <RadioButton
+                android:id="@+id/radioPainMild"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Mild"
+                android:textColor="@color/text_primary" />
+
+            <RadioButton
+                android:id="@+id/radioPainModerate"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Moderate"
+                android:textColor="@color/text_primary" />
+
         </RadioGroup>
 
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnSaveRecovery"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp"
-            android:text="Save Recovery Check-in" app:cornerRadius="16dp"/>
+
+        <!-- SAVE BUTTON -->
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveRecovery"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="24dp"
+            android:text="Save Recovery Check-in"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/rose_primary"
+            app:cornerRadius="18dp" />
+
     </LinearLayout>
-</ScrollView>
+
+</androidx.core.widget.NestedScrollView>

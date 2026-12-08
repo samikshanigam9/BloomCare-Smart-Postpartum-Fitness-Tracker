@@ -107,7 +107,7 @@ public class WorkoutActivity extends AppCompatActivity {
 
         userRef = FirebaseDatabase
                 .getInstance(
-                        getString(R.string.firebase_database_url)
+                        "https://bloomcare-e5438-default-rtdb.asia-southeast1.firebasedatabase.app"
                 )
                 .getReference("users")
                 .child(userId);
@@ -305,6 +305,8 @@ public class WorkoutActivity extends AppCompatActivity {
 
     private void setupBackButton() {
 
-        btnBack.setOnClickListener(v -> finish());
+        btnBack.setOnClickListener(
+                v -> finish()
+        );
     }
 }

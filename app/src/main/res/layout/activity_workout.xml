@@ -1,53 +1,256 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/blush_50">
+    android:background="@drawable/bg_screen"
+    android:fillViewport="true"
+    android:scrollbars="vertical"
+    android:overScrollMode="always"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingStart="20dp"
+        android:paddingTop="48dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="80dp">
 
-        <TextView android:id="@+id/btnBack" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="‹ Back" android:textColor="@color/rose_dark" android:textSize="16sp"/>
 
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginTop="22dp" android:text="Workout Planner"
-            android:textColor="@color/text_primary" android:textSize="28sp" android:textStyle="bold"/>
+        <!-- BACK BUTTON -->
 
-        <TextView android:id="@+id/tvWorkoutName" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginTop="26dp" android:text="Gentle Stretching"
-            android:textColor="@color/rose_dark" android:textSize="22sp" android:textStyle="bold"/>
+        <TextView
+            android:id="@+id/btnBack"
+            android:layout_width="110dp"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:text="‹  Back"
+            android:textColor="@color/rose_dark"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
 
-        <TextView android:id="@+id/tvWorkoutDetails" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginTop="6dp" android:text="15 min • Low Intensity" android:textColor="@color/text_secondary"/>
 
-        <com.google.android.material.card.MaterialCardView android:id="@+id/cardStretching"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp"
-            app:cardCornerRadius="18dp" app:strokeColor="@color/rose_light" app:strokeWidth="1dp">
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="18dp"
-                android:text="Gentle Stretching&#10;15 min • Low Intensity" android:textColor="@color/text_primary"/>
+        <!-- TITLE -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Workout Planner"
+            android:textColor="@color/text_primary"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Choose a gentle activity for today."
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+
+        <!-- CURRENT WORKOUT CARD -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            app:cardBackgroundColor="@color/rose_primary"
+            app:cardCornerRadius="26dp"
+            app:cardElevation="3dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TODAY'S WORKOUT"
+                    android:textColor="#FDEAF0"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvWorkoutName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Gentle Stretching"
+                    android:textColor="@color/white"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvWorkoutDetails"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="15 min • Low Intensity"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
 
-        <com.google.android.material.card.MaterialCardView android:id="@+id/cardWalking"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
-            app:cardCornerRadius="18dp" app:strokeColor="@color/rose_light" app:strokeWidth="1dp">
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="18dp"
-                android:text="Light Walking&#10;20 min • Low Intensity" android:textColor="@color/text_primary"/>
+
+        <!-- SECTION TITLE -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="Choose an activity"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+
+        <!-- GENTLE STRETCHING -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardStretching"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="2dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Gentle Stretching"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="15 min • Low Intensity"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
 
-        <com.google.android.material.card.MaterialCardView android:id="@+id/cardBreathing"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
-            app:cardCornerRadius="18dp" app:strokeColor="@color/rose_light" app:strokeWidth="1dp">
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="18dp"
-                android:text="Breathing Exercise&#10;10 min • Relaxation" android:textColor="@color/text_primary"/>
+
+        <!-- LIGHT WALKING -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardWalking"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="2dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Light Walking"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="20 min • Low Intensity"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
 
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnCompleteWorkout"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp"
-            android:text="Mark Complete" app:cornerRadius="16dp"/>
+
+        <!-- BREATHING EXERCISE -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardBreathing"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="2dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Breathing Exercise"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="10 min • Relaxation"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+
+        <!-- COMPLETE BUTTON -->
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCompleteWorkout"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="28dp"
+            android:text="Mark Workout Complete"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/rose_primary"
+            app:cornerRadius="18dp" />
+
     </LinearLayout>
+
 </ScrollView>

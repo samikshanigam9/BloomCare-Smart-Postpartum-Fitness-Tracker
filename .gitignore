@@ -1,26 +1,28 @@
-# Gradle / build output
-.gradle/
-**/build/
-
-# Android Studio / IntelliJ
-.idea/
 *.iml
-captures/
-.externalNativeBuild/
-.cxx/
-
-# Local machine configuration
-local.properties
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
 .DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
 
-# Firebase project-specific client configuration
-app/google-services.json
-
-# Signing material
+# Private configuration and generated files
+local.properties
+google-services.json
+.env
+.env.*
 *.jks
 *.keystore
-keystore.properties
-
-# Logs / temporary files
-*.log
-*.tmp
+*.apk
+.gradle/
+.idea/
+**/build/
+.DS_Store

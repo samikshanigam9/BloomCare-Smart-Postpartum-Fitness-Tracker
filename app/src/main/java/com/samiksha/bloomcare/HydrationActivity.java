@@ -90,7 +90,7 @@ public class HydrationActivity extends AppCompatActivity {
 
         userRef = FirebaseDatabase
                 .getInstance(
-                        getString(R.string.firebase_database_url)
+                        "https://bloomcare-e5438-default-rtdb.asia-southeast1.firebasedatabase.app"
                 )
                 .getReference("users")
                 .child(userId);

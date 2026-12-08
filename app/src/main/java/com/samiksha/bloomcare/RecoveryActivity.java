@@ -107,7 +107,7 @@ public class RecoveryActivity extends AppCompatActivity {
 
         userRef = FirebaseDatabase
                 .getInstance(
-                        getString(R.string.firebase_database_url)
+                        "https://bloomcare-e5438-default-rtdb.asia-southeast1.firebasedatabase.app"
                 )
                 .getReference("users")
                 .child(userId);
@@ -209,7 +209,7 @@ public class RecoveryActivity extends AppCompatActivity {
             int painScore = getPainScore();
 
             int recoveryScore =
-                    RecoveryScoreCalculator.calculate(
+                    calculateRecoveryScore(
                             sleepHours,
                             energyLevel,
                             moodScore,
@@ -269,6 +269,41 @@ public class RecoveryActivity extends AppCompatActivity {
     }
 
     // ---------------------------------------------------------
+    // SCORE
+    // ---------------------------------------------------------
+
+    private int calculateRecoveryScore(
+            double sleepHours,
+            int energy,
+            int mood,
+            int pain
+    ) {
+
+        int sleepScore;
+
+        if (sleepHours >= 7) {
+
+            sleepScore = 10;
+
+        } else if (sleepHours >= 5) {
+
+            sleepScore = 7;
+
+        } else {
+
+            sleepScore = 4;
+        }
+
+        int total =
+                sleepScore
+                        + energy
+                        + mood
+                        + pain;
+
+        return (total * 100) / 40;
+    }
+
+    // ---------------------------------------------------------
     // UI
     // ---------------------------------------------------------
 
@@ -278,9 +313,24 @@ public class RecoveryActivity extends AppCompatActivity {
                 String.valueOf(score)
         );
 
-        tvRecoveryStatus.setText(
-                RecoveryScoreCalculator.status(score)
-        );
+        if (score >= 80) {
+
+            tvRecoveryStatus.setText(
+                    "Good Recovery"
+            );
+
+        } else if (score >= 60) {
+
+            tvRecoveryStatus.setText(
+                    "Moderate Recovery"
+            );
+
+        } else {
+
+            tvRecoveryStatus.setText(
+                    "Prioritize Rest"
+            );
+        }
     }
 
     // ---------------------------------------------------------

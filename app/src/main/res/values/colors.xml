@@ -1,14 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- Main pink palette -->
     <color name="rose_primary">#D96588</color>
     <color name="rose_dark">#B84468</color>
     <color name="rose_light">#F5B8CA</color>
+
+    <!-- Soft backgrounds -->
     <color name="blush_50">#FFF8FA</color>
     <color name="blush_100">#FDEBF1</color>
     <color name="blush_200">#F9DCE6</color>
+
+    <!-- Accent -->
     <color name="mauve">#8D5A73</color>
+
+    <!-- Text -->
     <color name="text_primary">#2D2430</color>
     <color name="text_secondary">#776A72</color>
+
+    <!-- General -->
     <color name="white">#FFFFFF</color>
     <color name="success">#4F8A6A</color>
+
 </resources>
