@@ -21,6 +21,12 @@ Postpartum wellness can involve many small daily check-ins. BloomCare brings hyd
 
 [Watch the recorded application walkthrough](https://github.com/user-attachments/assets/561dee99-06bc-4a3e-88bc-0074d2c19371)
 
+## Download BloomCare
+
+[![Android releases](https://img.shields.io/badge/Android-View%20APK%20Releases-D66B91?style=for-the-badge&logo=android&logoColor=white)](https://github.com/samikshanigam9/BloomCare-Smart-Postpartum-Fitness-Tracker/releases)
+
+The signed APK is intended as a portfolio preview. Physical-device testing is pending; Firebase AI features may not work on sideloaded installations. Check the releases page for availability.
+
 ## Application Showcase
 
 <p align="center">
